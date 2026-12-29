@@ -3,44 +3,191 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Xoá tài khoản – Kho Truyện Tranh (Comic Vault)</title>
+  <title>Xoá tài khoản - Kho Truyện Tranh (Comic Vault)</title>
   <style>
+    :root { color-scheme: light dark; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #222; max-width: 720px; margin: 0 auto; padding: 24px 16px; }
     h1 { color: #c62828; font-size: 1.75rem; border-bottom: 2px solid #f0f0f0; padding-bottom: 12px; }
+    h1.en { border-bottom: 0; margin-top: 0; }
     h2 { color: #333; font-size: 1.25rem; margin-top: 28px; }
-    .btn { display: inline-block; background-color: #c62828; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 6px; font-weight: 600; margin: 12px 0; }
-    .btn:hover { background-color: #b71c1c; }
+    .btn, .button { display: inline-block; background-color: #c62828; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 6px; font-weight: 600; margin: 12px 0; border: 0; font-size: 1rem; font-family: inherit; cursor: pointer; }
+    .btn:hover, .button:hover { background-color: #b71c1c; }
+    .plain { display: inline-block; text-decoration: none; padding: 10px 18px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; margin: 12px 8px 12px 0; }
+    button:disabled { opacity: .5; cursor: default; }
     .box { background: #f9f9f9; border-left: 4px solid #c62828; padding: 12px 16px; margin: 16px 0; border-radius: 4px; }
+    #request { padding: 8px 20px; border: 1px solid #8888; border-radius: 10px; margin-top: 16px; }
     ul { padding-left: 20px; }
     li { margin-bottom: 6px; }
     hr { border: 0; border-top: 1px solid #e0e0e0; margin: 32px 0; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e6e6e6; }
+      h1, h2 { color: #ff8a80; }
+      .box { background: #262626; }
+    }
   </style>
 </head>
 <body>
   <h1>Xoá tài khoản Kho Truyện Tranh</h1>
   <p>Trang này dành cho người dùng ứng dụng <strong>Kho Truyện Tranh (Comic Vault)</strong> muốn yêu cầu xoá tài khoản và các dữ liệu liên quan khỏi hệ thống của chúng tôi mà không cần cài đặt lại ứng dụng.</p>
 
+  <h2>Yêu cầu xoá ngay tại đây</h2>
+  <div id="request">
+    <div id="login">
+      <p>Đăng nhập bằng <strong>đúng Gmail bạn đã dùng trong ứng dụng</strong> để xác nhận bạn là chủ tài khoản. Bạn sẽ được hỏi lại trước khi gửi yêu cầu.</p>
+      <p id="inapp" hidden><strong>Bạn đang mở trang trong một ứng dụng khác</strong>, Google có thể chặn đăng nhập. Hãy mở trang này bằng Chrome hoặc Safari.</p>
+      <button id="signin" class="button" disabled>Đăng nhập Google để xoá tài khoản</button>
+    </div>
+    <div id="confirm" hidden>
+      <p>Gửi yêu cầu xoá vĩnh viễn tài khoản <strong class="email"></strong> và toàn bộ dữ liệu? Bạn có <strong>3 ngày</strong> để đổi ý.</p>
+      <button id="delete" class="button">Xoá tài khoản của tôi</button> <button class="plain logout">Không xoá, đăng xuất</button>
+    </div>
+    <div id="pending" hidden>
+      <p><strong class="email"></strong></p>
+      <p id="status"></p>
+      <button id="cancel" class="plain">Huỷ yêu cầu xoá</button> <button class="plain logout">Đăng xuất</button>
+    </div>
+    <p id="message" role="status">Đang tải… Nếu nút không bấm được, hãy gửi yêu cầu qua email ở bên dưới.</p>
+  </div>
+
   <h2>1. Gửi yêu cầu xoá tài khoản qua Email</h2>
   <p>Vui lòng gửi email từ <strong>đúng địa chỉ email bạn đã dùng để đăng nhập</strong> trong ứng dụng để chúng tôi xác minh quyền sở hữu tài khoản:</p>
-  <a class="btn" href="mailto:sndway215939@https://gmail.com">Gửi email yêu cầu xoá tài khoản</a>
+  <a class="btn" href="mailto:sndway215939@gmail.com?subject=Y%C3%AAu%20c%E1%BA%A7u%20xo%C3%A1%20t%C3%A0i%20kho%E1%BA%A3n%20Kho%20Truy%E1%BB%87n%20Tranh">Gửi email yêu cầu xoá tài khoản</a>
   <div class="box">
-    Nếu nút trên không tự động mở ứng dụng mail, bạn hãy gửi email trực tiếp tới <strong>sndway215939@gmail.com</strong> với tiêu đề: <em>“Yêu cầu xoá tài khoản Kho Truyện Tranh”</em>. Chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc.
+    Nếu nút trên không tự động mở ứng dụng mail, bạn hãy gửi email trực tiếp tới <strong>sndway215939@gmail.com</strong> với tiêu đề: <em>"Yêu cầu xoá tài khoản Kho Truyện Tranh"</em>. Chúng tôi sẽ phản hồi trong vòng 2 ngày làm việc.
   </div>
 
   <h2>2. Thao tác trực tiếp trong ứng dụng</h2>
-  <p>Bạn cũng có thể tự thực hiện trên điện thoại bằng cách mở ứng dụng <strong>Kho Truyện Tranh</strong> → vào mục <strong>Cài đặt / Tài khoản</strong> → chọn <strong>Xoá tài khoản</strong> và xác nhận.</p>
+  <p>Bạn cũng có thể tự thực hiện trên điện thoại bằng cách mở ứng dụng <strong>Kho Truyện Tranh</strong> → vào mục <strong>Tài khoản / Đăng nhập Google</strong> → chọn <strong>Xoá tài khoản</strong> và xác nhận. Trong 3 ngày đầu, bạn có thể đăng nhập lại và bấm <strong>Huỷ yêu cầu xoá</strong>.</p>
 
   <h2>3. Chi tiết dữ liệu bị xoá và dữ liệu được giữ lại</h2>
   <ul>
-    <li><strong>Dữ liệu bị xoá vĩnh viễn:</strong> Thông tin tài khoản đăng nhập (email, tên hiển thị, ảnh đại diện) và lịch sử đồng bộ danh sách theo dõi trên máy chủ sẽ bị xoá hoàn toàn trong vòng <strong>7 ngày</strong> kể từ khi xác nhận yêu cầu.</li>
+    <li><strong>Dữ liệu bị xoá vĩnh viễn:</strong> Thông tin tài khoản đăng nhập (email, tên hiển thị, ảnh đại diện) và lịch sử đồng bộ theo tài khoản trên máy chủ sẽ bị xoá hoàn toàn trong vòng <strong>7 ngày</strong> kể từ khi xác nhận yêu cầu (tự động xoá sau 3 ngày).</li>
     <li><strong>Dữ liệu lưu cục bộ:</strong> Các chương truyện lưu tạm (cache) và lịch sử đọc trên thiết bị không lưu trên máy chủ; bạn chỉ cần gỡ cài đặt ứng dụng hoặc xoá dữ liệu ứng dụng trong cài đặt điện thoại.</li>
     <li><strong>Dữ liệu kỹ thuật giữ lại:</strong> Nhật ký lỗi ẩn danh (crash logs) hoặc mã định danh kỹ thuật chống gian lận không gắn với thông tin cá nhân của bạn có thể được lưu giữ tối đa 30 ngày theo quy định bảo mật.</li>
   </ul>
 
   <hr>
 
-  <h1>Account Deletion – Comic Vault</h1>
-  <p>This page allows users of <strong>Kho Truyện Tranh (Comic Vault)</strong> to request the permanent deletion of their account and associated data without reinstalling the app.</p>
-  <p>To submit a deletion request, click the button above or email <strong>sndway215939@gmail.com</strong> from the email address linked to your account with the subject <em>"Account Deletion Request - Comic Vault"</em>. All personal account data (email, display name, profile photo, and synced watchlist) will be permanently deleted within <strong>7 days</strong>. Locally cached chapters on your device can be removed by uninstalling the app.</p>
+  <h1 class="en">Account Deletion - Comic Vault</h1>
+  <p>This page allows users of <strong>Kho Truyện Tranh (Comic Vault)</strong> to request the permanent deletion of their account and associated data without reinstalling the app. Sign in with the Google button above and confirm, or email <strong>sndway215939@gmail.com</strong> from the address linked to your account with the subject <em>"Account Deletion Request - Comic Vault"</em>. You have 3 days to cancel the request. All personal account data will be permanently deleted within <strong>7 days</strong>. Locally cached chapters on your device can be removed by uninstalling the app.</p>
+
+  <script type="module">
+  // Gửi yêu cầu xoá giống hệt trong app: ghi deletionRequests/{uid}/requestedAt, job hằng ngày tự xoá.
+  // firebaseConfig công khai được: rules chỉ cho mỗi người tạo / huỷ yêu cầu của chính mình.
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+  import {
+    initializeAuth, inMemoryPersistence, browserPopupRedirectResolver, GoogleAuthProvider,
+    signInWithPopup, getAdditionalUserInfo, deleteUser, signOut,
+  } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+
+  const DB = 'https://smanga-b69ce-default-rtdb.asia-southeast1.firebasedatabase.app';
+  const GRACE_MS = 3 * 24 * 60 * 60 * 1000; // khớp GRACE_DAYS của job xoá
+  const MAIL = 'Vui lòng gửi yêu cầu qua email ở bên dưới.';
+  const ERRORS = {
+    'auth/popup-blocked': 'Trình duyệt đã chặn cửa sổ đăng nhập. Hãy cho phép cửa sổ bật lên rồi thử lại.',
+    'auth/popup-closed-by-user': 'Bạn đã đóng cửa sổ đăng nhập. Chưa có yêu cầu nào được gửi.',
+    'auth/cancelled-popup-request': 'Bạn đã đóng cửa sổ đăng nhập. Chưa có yêu cầu nào được gửi.',
+    'auth/network-request-failed': 'Không có kết nối mạng, vui lòng thử lại.',
+    'auth/unauthorized-domain': `Trình duyệt này chưa được phép đăng nhập. ${MAIL}`,
+    'auth/user-disabled': `Tài khoản này đang bị khoá. ${MAIL}`,
+  };
+
+  const $ = (id) => document.getElementById(id);
+  // Không nhớ đăng nhập: tải lại trang là thoát, an toàn trên máy dùng chung
+  const auth = initializeAuth(initializeApp({
+    apiKey: 'AIzaSyClwz7pPxx8R-dICSWdICCudUcdq37JZsw',
+    authDomain: 'smanga-b69ce.firebaseapp.com',
+    projectId: 'smanga-b69ce',
+  }), { persistence: inMemoryPersistence, popupRedirectResolver: browserPopupRedirectResolver });
+  let user = null;
+
+  function show(step, message = '') {
+    for (const id of ['login', 'confirm', 'pending']) $(id).hidden = id !== step;
+    $('message').textContent = message;
+  }
+
+  async function api(method, path, body) {
+    const token = await user.getIdToken();
+    const response = await fetch(`${DB}/${path}.json?auth=${encodeURIComponent(token)}`, {
+      method, body: body && JSON.stringify(body), cache: 'no-store',
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  }
+
+  /** Luôn đọc lại từ máy chủ rồi mới hiện: không báo "đã gửi" khi chưa chắc đã ghi được. */
+  async function refresh(note = '') {
+    const request = await api('GET', `deletionRequests/${user.uid}`);
+    document.querySelectorAll('.email').forEach((el) => { el.textContent = user.email; });
+    if (!request) return show('confirm', note);
+    const date = new Date(request.requestedAt + GRACE_MS).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
+    $('status').textContent = request.startedAt
+      ? 'Tài khoản đang được xoá, không huỷ được nữa.'
+      : `Đã nhận yêu cầu. Tài khoản và dữ liệu sẽ tự động bị xoá sau ${date}. Trước lúc đó bạn vẫn huỷ được.`;
+    $('cancel').hidden = Boolean(request.startedAt);
+    show('pending', note);
+  }
+
+  async function logout(message) {
+    user = null;
+    await signOut(auth).catch(() => {});
+    show('login', message);
+  }
+
+  /** Khoá mọi nút trong lúc chạy để không gửi trùng. */
+  function on(id, work) {
+    $(id).addEventListener('click', async () => {
+      const buttons = document.querySelectorAll('#request button');
+      buttons.forEach((b) => { b.disabled = true; });
+      $('message').textContent = 'Đang xử lý…';
+      try {
+        await work();
+      } catch (e) {
+        $('message').textContent = ERRORS[e.code] ?? `Chưa thực hiện được, vui lòng thử lại. Nếu vẫn lỗi: ${MAIL}`;
+      } finally {
+        buttons.forEach((b) => { b.disabled = false; });
+      }
+    });
+  }
+
+  on('signin', async () => {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    const result = await signInWithPopup(auth, provider);
+    user = result.user;
+    try {
+      if (getAdditionalUserInfo(result)?.isNewUser) {
+        // Gmail chưa từng dùng app: đăng nhập vừa tạo ra tài khoản trống, xoá luôn
+        const email = user.email;
+        await deleteUser(user);
+        return await logout(`${email} chưa có tài khoản Kho Truyện Tranh. Hãy chọn đúng Gmail bạn đã dùng trong ứng dụng.`);
+      }
+      if (await api('GET', `admin/${user.uid}`) === true) {
+        return await logout('Tài khoản quản trị không thể tự xoá tại đây.');
+      }
+      await refresh();
+    } catch (e) {
+      await logout('');
+      throw e;
+    }
+  });
+  on('delete', async () => {
+    // Lỗi ghi (vd đã gửi từ app trước đó) -> trạng thái đọc lại mới là kết quả thật
+    await api('PUT', `deletionRequests/${user.uid}/requestedAt`, { '.sv': 'timestamp' }).catch(() => {});
+    await refresh();
+    if ($('pending').hidden) throw new Error('chưa ghi được');
+  });
+  on('cancel', async () => {
+    await api('DELETE', `deletionRequests/${user.uid}`).catch(() => {});
+    await refresh();
+    $('message').textContent = $('pending').hidden
+      ? 'Đã huỷ yêu cầu. Tài khoản của bạn được giữ nguyên.' : 'Chưa huỷ được, vui lòng thử lại.';
+  });
+  document.querySelectorAll('.logout').forEach((b, i) => { b.id ||= `logout${i}`; on(b.id, () => logout('Đã đăng xuất.')); });
+
+  if (/FBAN|FBAV|Instagram|Zalo|; wv\)/i.test(navigator.userAgent)) $('inapp').hidden = false;
+  $('signin').disabled = false;
+  $('message').textContent = '';
+  </script>
 </body>
 </html>
