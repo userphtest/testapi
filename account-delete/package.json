@@ -1,0 +1,17 @@
+{
+  "name": "comic-vault-delete",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Daily account deletion job for Kho Truyện Tranh (Comic Vault)",
+  "scripts": {
+    "purge": "node src/purge.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}
