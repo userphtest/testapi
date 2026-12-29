@@ -1,0 +1,49 @@
+name: Delete accounts
+
+# Hằng ngày ~02:17 giờ VN (19:17 UTC). Xoá sau 3 ngày, xoá bản ghi yêu cầu ở lượt chạy sau.
+# Chạy tay (Run workflow): nhập UID hoặc email vào `email`; để dry_run = false để xoá NGAY.
+on:
+  schedule:
+    - cron: '17 19 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Chạy thử (true = không xoá, false = xoá thật)'
+        required: true
+        default: 'true'
+        type: choice
+        options: ['true', 'false']
+      email:
+        description: 'UID hoặc Gmail cần xoá NGAY (để trống = quét lịch trình hằng ngày)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: delete-accounts
+  cancel-in-progress: false
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: account-delete
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: Purge deleted accounts
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_DATABASE_URL: ${{ vars.FIREBASE_DATABASE_URL }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          TARGET: ${{ inputs.email || '' }}
+          GRACE_DAYS: '3'
+          MAX_DAYS: '7'
+        run: node src/purge.mjs
